@@ -7,4 +7,3 @@ public class OopsBannerApp {
         System.out.println(String.join(" ", " OOOO ", " OOOO ", "P     ", "SSSS  "));
     }
 }
-}
