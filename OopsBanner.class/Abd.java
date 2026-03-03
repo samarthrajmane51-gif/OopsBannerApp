@@ -1,76 +1,73 @@
 public class OopsBannerApp {
 
-    // Pattern for O
-    public static String[] getOPattern() {
-        return new String[]{
-                " *** ",
-                "*   *",
-                "*   *",
-                "*   *",
-                " *** "
-        };
-    }
+    // Static Inner Class
+    static class CharacterPatternMap {
 
-    // Pattern for P
-    public static String[] getPPattern() {
-        return new String[]{
-                "**** ",
-                "*   *",
-                "**** ",
-                "*    ",
-                "*    "
-        };
-    }
+        char letter;          // stores the character
+        String[] pattern;     // stores 7 lines of banner
 
-    // Pattern for S
-    public static String[] getSPattern() {
-        return new String[]{
-                " ****",
-                "*    ",
-                " *** ",
-                "    *",
-                "**** "
-        };
-    }
+        // Constructor
+        CharacterPatternMap(char letter, String[] pattern) {
+            this.letter = letter;
+            this.pattern = pattern;
+        }
 
-    // Method to return pattern based on character
-    public static String[] getPattern(char ch) {
-        switch (ch) {
-            case 'O':
-                return getOPattern();
-            case 'P':
-                return getPPattern();
-            case 'S':
-                return getSPattern();
-            default:
-                return new String[]{
-                        "     ",
-                        "     ",
-                        "     ",
-                        "     ",
-                        "     "
-                };
+        // Method to get pattern
+        String[] getPattern() {
+            return pattern;
         }
     }
 
     public static void main(String[] args) {
 
-        String word = "OOPS";   // Change word here if needed
-        int height = 5;
+        // Pattern for O
+        String[] oPattern = {
+                " * * * ",
+                "*     *",
+                "*     *",
+                "*     *",
+                "*     *",
+                "*     *",
+                " * * * "
+        };
 
-        // Store patterns for each letter
-        String[][] letters = new String[word.length()][];
+        // Pattern for P
+        String[] pPattern = {
+                "* * * * ",
+                "*      *",
+                "*      *",
+                "* * * * ",
+                "*      ",
+                "*      ",
+                "*      "
+        };
 
-        for (int i = 0; i < word.length(); i++) {
-            letters[i] = getPattern(word.charAt(i));
-        }
+        // Pattern for S
+        String[] sPattern = {
+                " * * * * ",
+                "*        ",
+                "*        ",
+                " * * * * ",
+                "        *",
+                "        *",
+                " * * * *  "
+        };
 
-        // Loop-based rendering
-        for (int row = 0; row < height; row++) {
-            for (int col = 0; col < letters.length; col++) {
-                System.out.print(letters[col][row] + "  ");
+        // Create objects
+        CharacterPatternMap letterO1 = new CharacterPatternMap('O', oPattern);
+        CharacterPatternMap letterO2 = new CharacterPatternMap('O', oPattern);
+        CharacterPatternMap letterP = new CharacterPatternMap('P', pPattern);
+        CharacterPatternMap letterS = new CharacterPatternMap('S', sPattern);
+
+        // Store in array
+        CharacterPatternMap[] word = {letterO1, letterO2, letterP, letterS};
+
+        // Print banner row by row
+        for (int i = 0; i < 7; i++) {           // 7 rows
+            for (int j = 0; j < word.length; j++) {
+                System.out.print(word[j].getPattern()[i] + "  ");
             }
-            System.out.println();
+            System.out.println();  // move to next line
         }
     }
 }
