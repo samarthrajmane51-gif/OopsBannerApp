@@ -1,24 +1,76 @@
 public class OopsBannerApp {
 
+    // Pattern for O
+    public static String[] getOPattern() {
+        return new String[]{
+                " *** ",
+                "*   *",
+                "*   *",
+                "*   *",
+                " *** "
+        };
+    }
+
+    // Pattern for P
+    public static String[] getPPattern() {
+        return new String[]{
+                "**** ",
+                "*   *",
+                "**** ",
+                "*    ",
+                "*    "
+        };
+    }
+
+    // Pattern for S
+    public static String[] getSPattern() {
+        return new String[]{
+                " ****",
+                "*    ",
+                " *** ",
+                "    *",
+                "**** "
+        };
+    }
+
+    // Method to return pattern based on character
+    public static String[] getPattern(char ch) {
+        switch (ch) {
+            case 'O':
+                return getOPattern();
+            case 'P':
+                return getPPattern();
+            case 'S':
+                return getSPattern();
+            default:
+                return new String[]{
+                        "     ",
+                        "     ",
+                        "     ",
+                        "     ",
+                        "     "
+                };
+        }
+    }
+
     public static void main(String[] args) {
 
-        // Array Declaration + Initialization in Single Statement
-        String[] banner = {
-            String.join("", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*"),
-            String.join("", "*", "                                   ", "*"),
-            String.join("", "*", "         OOPS BANNER APP UC5       ", "*"),
-            String.join("", "*", "                                   ", "*"),
-            String.join("", "*", "     ARRAY INITIALISATION DEMO     ", "*"),
-            String.join("", "*", "                                   ", "*"),
-            String.join("", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*")
-        };
+        String word = "OOPS";   // Change word here if needed
+        int height = 5;
 
-        // Enhanced For Loop to Print Banner
-        for (String line : banner) {
-            System.out.println(line);
+        // Store patterns for each letter
+        String[][] letters = new String[word.length()][];
+
+        for (int i = 0; i < word.length(); i++) {
+            letters[i] = getPattern(word.charAt(i));
         }
 
-        System.out.println();
-        System.out.println("UC5 executed successfully using Array Initialization + String.join()");
+        // Loop-based rendering
+        for (int row = 0; row < height; row++) {
+            for (int col = 0; col < letters.length; col++) {
+                System.out.print(letters[col][row] + "  ");
+            }
+            System.out.println();
+        }
     }
 }
